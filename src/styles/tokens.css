@@ -1,27 +1,27 @@
-/* Mindverse design system — Midnight Blue */
+/* Mindverse — quiet, neutral design foundation */
 :root {
-  --mv-canvas: #101827;
-  --mv-surface: #1c2a3d;
-  --mv-surface-raised: #24364d;
-  --mv-surface-deep: #121f31;
-  --mv-text: #e5edf7;
-  --mv-text-muted: #a6b8cd;
-  --mv-accent: #8db9e8;
-  --mv-accent-strong: #a7c9ed;
-  --mv-border: rgba(183, 207, 235, 0.16);
-  --mv-border-strong: rgba(141, 185, 232, 0.42);
-  --mv-danger: #e6a0ad;
-  --mv-radius-sm: 8px;
-  --mv-radius-md: 12px;
-  --mv-radius-lg: 16px;
+  color-scheme: dark;
+  --mv-canvas: #101112;
+  --mv-surface: #17191b;
+  --mv-surface-raised: #1d2022;
+  --mv-surface-deep: #0c0d0e;
+  --mv-text: #e8e9e7;
+  --mv-text-muted: #a0a3a3;
+  --mv-accent: #c0c6c2;
+  --mv-accent-strong: #e0e3e1;
+  --mv-border: rgba(230, 234, 232, 0.12);
+  --mv-border-strong: rgba(230, 234, 232, 0.28);
+  --mv-danger: #d7a4a4;
+  --mv-radius-sm: 5px;
+  --mv-radius-md: 7px;
+  --mv-radius-lg: 9px;
   --mv-space-1: 4px;
   --mv-space-2: 8px;
   --mv-space-3: 12px;
   --mv-space-4: 16px;
   --mv-space-5: 20px;
-  --mv-focus: 2px solid #a7c9ed;
+  --mv-focus: 2px solid #d5dad7;
 }
-
 html { color-scheme: dark; }
 body {
   min-width: 320px;
@@ -36,74 +36,82 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
   outline-offset: 3px;
 }
 :where(input, textarea, select) { color: var(--mv-text); }
-::selection { color: var(--mv-canvas); background: var(--mv-accent); }
-
-.topbar, .mobile-nav { background: var(--mv-canvas); border-color: var(--mv-border); }
+::selection { color: #101112; background: #c0c6c2; }
+.app-shell { background: var(--mv-canvas); }
+.topbar, .mobile-nav { background: #101112; border-color: var(--mv-border); }
+.brand-mark, .avatar { border-color: var(--mv-border-strong); background: #1a1c1e; color: var(--mv-text); }
+.status-dot, .live-dot { background: #b5c0b8; box-shadow: none; }
 .left-rail, .graph-card, .inspector, .vault-view, .timeline-view {
   border-color: var(--mv-border);
 }
 .graph-card, .inspector, .vault-view, .timeline-view, .create-modal {
-  background-color: var(--mv-surface);
+  background: var(--mv-surface);
+  border-radius: var(--mv-radius-md);
 }
 .search-box, .tool-button, .secondary-button, .icon-button, .tiny-add, .zoom-control {
   border-color: var(--mv-border);
+  border-radius: var(--mv-radius-sm);
+  background: #141618;
+  color: #c5c8c6;
 }
-.graph-stage { background-color: var(--mv-surface-deep); }
-.page-heading p, .inspector-description, .vault-card p, .timeline-detail {
-  color: var(--mv-text-muted);
+.rail-link.active, .tool-button.active {
+  color: #f0f1ef;
+  background: #25292a;
+  border-color: #555b58;
+  box-shadow: inset 2px 0 #c0c6c2;
 }
-.primary-button { background: var(--mv-accent); color: var(--mv-canvas); }
-.primary-button:focus-visible { outline-color: var(--mv-accent-strong); }
-
-/* Remove motion where requested and preserve usable hit areas. */
+.primary-button {
+  background: #d9ddda;
+  color: #101112;
+  border: 1px solid #d9ddda;
+  border-radius: var(--mv-radius-sm);
+  box-shadow: none;
+}
+.primary-button:hover { filter: brightness(.94); transform: none; }
+.graph-stage { background: #0d0f10; }
+.graph-stage::before, .starfield { display: none; }
+.graph-edge { stroke: rgba(202, 208, 204, .34); stroke-dasharray: none; stroke-width: .24; }
+.graph-node.selected circle:first-child { filter: none; opacity: .14; }
+.node-core { filter: none; }
+.node-label { fill: #e2e5e2; stroke: #0d0f10; }
+.idea-dot { box-shadow: none; }
+.storage-card, .share-button {
+  border-color: var(--mv-border);
+  background: #191c1d;
+  color: #c8ceca;
+  border-radius: var(--mv-radius-sm);
+}
+.storage-card small { color: #9a9f9c; }
+.connect-banner { background: #202423; color: #d3d8d4; }
+.graph-topline, .graph-footer { border-color: var(--mv-border); }
+.graph-scale, .graph-hint, .graph-footer-note { color: #929895; }
+.graph-empty { color: #c4cbc6; }
+.graph-empty strong { color: #e8e9e7; }
+.graph-empty span { color: #a0a3a3; }
+.inspector, .graph-card, .vault-view, .timeline-view { box-shadow: none; }
+button, .tool-button, .secondary-button, .icon-button { transition: background-color .12s ease, border-color .12s ease, color .12s ease; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
+    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: .01ms !important;
   }
 }
 .sr-only {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
 }
-
 @media (max-width: 820px) {
   .main-content { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
-  .graph-stage {
-    height: min(58svh, 520px);
-    min-height: 300px;
-  }
+  .graph-stage { height: min(58svh, 520px); min-height: 300px; }
   .graph-stage-3d { touch-action: none; }
   .toolbar-right { gap: 8px; }
-  .toolbar-right button, .zoom-control button, .graph-mode-switch button {
-    min-height: 40px;
-  }
-  .mobile-nav {
-    min-height: 58px;
-    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
-  }
-  .mobile-nav button {
-    min-width: 56px;
-    min-height: 44px;
-    justify-content: center;
-    font-size: 10px;
-  }
-  .create-modal {
-    width: min(520px, 100%);
-    max-height: min(88dvh, 760px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding-bottom: calc(20px + env(safe-area-inset-bottom));
-  }
+  .toolbar-right button, .zoom-control button, .graph-mode-switch button { min-height: 40px; }
+  .mobile-nav { min-height: 58px; padding: 7px 5px calc(7px + env(safe-area-inset-bottom)); }
+  .mobile-nav button { min-width: 56px; min-height: 44px; justify-content: center; font-size: 10px; }
+  .create-modal { width: min(520px, 100%); max-height: min(88dvh, 760px); overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
   .create-modal label, .edit-form label { font-size: 12px; }
   .create-modal input, .create-modal textarea, .edit-form input, .edit-form textarea,
   .create-modal select, .edit-form select { min-height: 44px; font-size: 14px; }
