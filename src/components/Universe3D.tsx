@@ -20,8 +20,6 @@ function makeLabel(text: string, color: string) {
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillStyle = '#e5edf7';
-  context.shadowColor = color;
-  context.shadowBlur = 10;
   context.fillText(text.length > 24 ? text.slice(0, 23) + '…' : text, 256, 64, 480);
   const texture = new THREE.CanvasTexture(canvas);
   const material = new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false });
@@ -33,6 +31,10 @@ function makeLabel(text: string, color: string) {
 export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [unsupported, setUnsupported] = useState(false);
+  const selectedIdRef = useRef(selectedId);
+  const onSelectRef = useRef(onSelect);
+  selectedIdRef.current = selectedId;
+  onSelectRef.current = onSelect;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -48,11 +50,11 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(host.clientWidth, host.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor('#101827', 1);
+    renderer.setClearColor('#0d0f10', 1);
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog('#101827', 75, 190);
+    scene.fog = new THREE.Fog('#0d0f10', 75, 190);
     const camera = new THREE.PerspectiveCamera(48, host.clientWidth / Math.max(host.clientHeight, 1), 0.1, 400);
     camera.position.set(0, 0, 82);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -61,11 +63,11 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
     controls.minDistance = 24;
     controls.maxDistance = 150;
     controls.enablePan = true;
-    scene.add(new THREE.AmbientLight('#b8d4f2', 1.7));
-    const keyLight = new THREE.PointLight('#8db9e8', 95, 180);
+    scene.add(new THREE.AmbientLight('#d0d4d1', 1.25));
+    const keyLight = new THREE.PointLight('#c5cbc7', 48, 180);
     keyLight.position.set(18, 24, 35);
     scene.add(keyLight);
-    const fillLight = new THREE.PointLight('#527da9', 55, 160);
+    const fillLight = new THREE.PointLight('#8e9691', 24, 160);
     fillLight.position.set(-35, -20, -25);
     scene.add(fillLight);
 
@@ -76,7 +78,7 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
       positions.set(node.id, new THREE.Vector3((node.x - 50) * 0.72, (50 - node.y) * 0.72, depth));
     });
 
-    const edgeMaterial = new THREE.LineBasicMaterial({ color: '#7198bf', transparent: true, opacity: 0.55 });
+    const edgeMaterial = new THREE.LineBasicMaterial({ color: '#8e9691', transparent: true, opacity: 0.42 });
     edges.forEach(edge => {
       const from = positions.get(edge.from);
       const to = positions.get(edge.to);
@@ -93,9 +95,9 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
       const material = new THREE.MeshStandardMaterial({
         color: node.color,
         emissive: node.color,
-        emissiveIntensity: selectedId === node.id ? 0.55 : 0.2,
-        roughness: 0.35,
-        metalness: 0.12,
+        emissiveIntensity: selectedIdRef.current === node.id ? 0.12 : 0.025,
+        roughness: 0.72,
+        metalness: 0,
       });
       const sphere = new THREE.Mesh(sphereGeometry, material);
       sphere.position.copy(position);
@@ -103,13 +105,7 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
       sphere.userData.nodeId = node.id;
       scene.add(sphere);
       hitTargets.push(sphere);
-      const halo = new THREE.Mesh(
-        new THREE.SphereGeometry(selectedId === node.id ? 2.5 : 1.9, 20, 16),
-        new THREE.MeshBasicMaterial({ color: node.color, transparent: true, opacity: 0.11, side: THREE.BackSide })
-      );
-      halo.position.copy(position);
-      scene.add(halo);
-      const label = makeLabel(node.title, node.color);
+            const label = makeLabel(node.title, node.color);
       if (label) {
         label.position.copy(position);
         label.position.y -= 2.5;
@@ -129,7 +125,7 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
       raycaster.setFromCamera(pointer, camera);
       const hit = raycaster.intersectObjects(hitTargets, false)[0];
       const id = hit?.object.userData.nodeId;
-      if (typeof id === 'string') onSelect(id);
+      if (typeof id === 'string') onSelectRef.current(id);
       pointerDown = null;
     };
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -172,7 +168,7 @@ export function Universe3D({ nodes, edges, selectedId, onSelect }: Universe3DPro
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [nodes, edges, selectedId, onSelect]);
+  }, [nodes, edges]);
 
   return (
     <div className="universe-3d" ref={hostRef} role="group" aria-label="Interactive three-dimensional knowledge universe">
