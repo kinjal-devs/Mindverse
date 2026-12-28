@@ -1,2 +1,6 @@
-Read tailwind.config.js.
-Target: {"app_id":"mindverse-gd2qlk","environment":"production","production_app_id":"mindverse-gd2qlk","production_url":"https://mindverse-gd2qlk.v2.appdeploy.ai/"}
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: { extend: {} },
+  plugins: [],
+};

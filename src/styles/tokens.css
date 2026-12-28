@@ -1,2 +1,124 @@
-Read src/styles/tokens.css.
-Target: {"app_id":"mindverse-gd2qlk","environment":"production","production_app_id":"mindverse-gd2qlk","production_url":"https://mindverse-gd2qlk.v2.appdeploy.ai/"}
+/* Mindverse design system — Midnight Blue */
+:root {
+  --mv-canvas: #101827;
+  --mv-surface: #1c2a3d;
+  --mv-surface-raised: #24364d;
+  --mv-surface-deep: #121f31;
+  --mv-text: #e5edf7;
+  --mv-text-muted: #a6b8cd;
+  --mv-accent: #8db9e8;
+  --mv-accent-strong: #a7c9ed;
+  --mv-border: rgba(183, 207, 235, 0.16);
+  --mv-border-strong: rgba(141, 185, 232, 0.42);
+  --mv-danger: #e6a0ad;
+  --mv-radius-sm: 8px;
+  --mv-radius-md: 12px;
+  --mv-radius-lg: 16px;
+  --mv-space-1: 4px;
+  --mv-space-2: 8px;
+  --mv-space-3: 12px;
+  --mv-space-4: 16px;
+  --mv-space-5: 20px;
+  --mv-focus: 2px solid #a7c9ed;
+}
+
+html { color-scheme: dark; }
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: var(--mv-canvas);
+  color: var(--mv-text);
+}
+button, input, textarea, select { font: inherit; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+:where(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: var(--mv-focus);
+  outline-offset: 3px;
+}
+:where(input, textarea, select) { color: var(--mv-text); }
+::selection { color: var(--mv-canvas); background: var(--mv-accent); }
+
+.topbar, .mobile-nav { background: var(--mv-canvas); border-color: var(--mv-border); }
+.left-rail, .graph-card, .inspector, .vault-view, .timeline-view {
+  border-color: var(--mv-border);
+}
+.graph-card, .inspector, .vault-view, .timeline-view, .create-modal {
+  background-color: var(--mv-surface);
+}
+.search-box, .tool-button, .secondary-button, .icon-button, .tiny-add, .zoom-control {
+  border-color: var(--mv-border);
+}
+.graph-stage { background-color: var(--mv-surface-deep); }
+.page-heading p, .inspector-description, .vault-card p, .timeline-detail {
+  color: var(--mv-text-muted);
+}
+.primary-button { background: var(--mv-accent); color: var(--mv-canvas); }
+.primary-button:focus-visible { outline-color: var(--mv-accent-strong); }
+
+/* Remove motion where requested and preserve usable hit areas. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (max-width: 820px) {
+  .main-content { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .graph-stage {
+    height: min(58svh, 520px);
+    min-height: 300px;
+  }
+  .graph-stage-3d { touch-action: none; }
+  .toolbar-right { gap: 8px; }
+  .toolbar-right button, .zoom-control button, .graph-mode-switch button {
+    min-height: 40px;
+  }
+  .mobile-nav {
+    min-height: 58px;
+    padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav button {
+    min-width: 56px;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 10px;
+  }
+  .create-modal {
+    width: min(520px, 100%);
+    max-height: min(88dvh, 760px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+  .create-modal label, .edit-form label { font-size: 12px; }
+  .create-modal input, .create-modal textarea, .edit-form input, .edit-form textarea,
+  .create-modal select, .edit-form select { min-height: 44px; font-size: 14px; }
+  .form-actions { flex-wrap: wrap; }
+  .form-actions button { min-height: 44px; }
+  .library-toolbar { gap: 10px; }
+  .library-toolbar label { font-size: 11px; }
+  .library-toolbar select { min-height: 44px; font-size: 13px; }
+  .vault-card { min-height: 150px; padding: 16px; }
+  .history-restore { min-height: 40px; font-size: 11px; }
+  .related-row { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .toolbar-right .tool-button { min-height: 40px; }
+  .graph-stage { min-height: 280px; }
+  .page-heading h1 { font-size: 22px; }
+  .library-toolbar { grid-template-columns: 1fr; }
+}

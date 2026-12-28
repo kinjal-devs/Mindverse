@@ -1,2 +1,1 @@
-Read public/mindverse.svg.
-Target: {"app_id":"mindverse-gd2qlk","environment":"production","production_app_id":"mindverse-gd2qlk","production_url":"https://mindverse-gd2qlk.v2.appdeploy.ai/"}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#101827"/><path d="M31 83 62 47 96 72" fill="none" stroke="#8db9e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="83" r="8" fill="#d6a878"/><circle cx="62" cy="47" r="8" fill="#8db9e8"/><circle cx="96" cy="72" r="8" fill="#e5edf7"/></svg>

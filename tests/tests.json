@@ -1,2 +1,150 @@
-Read tests/tests.json.
-Target: {"app_id":"mindverse-gd2qlk","environment":"production","production_app_id":"mindverse-gd2qlk","production_url":"https://mindverse-gd2qlk.v2.appdeploy.ai/"}
+[
+  {
+    "name": "Create an idea and retain it after reload",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "idea creation with typed rich content",
+      "object type selection",
+      "tags and source URL metadata",
+      "collection assignment",
+      "library type, collection and tag filters",
+      "library sorting and full-text retrieval",
+      "required title validation",
+      "IndexedDB persistence after reload",
+      "universe graph updates"
+    ],
+    "description": "Verifies a new idea can be created and remains available after the app reloads.",
+    "steps": [
+      "Open the New idea form",
+      "Enter the title 'Quantum Computing' and description 'A new computing model'",
+      "Choose the Resource object type, add body content, tags 'research, computing' and a valid source URL",
+      "Create the idea",
+      "Open its details and verify type, body, tags and source link",
+      "Assign it to the 'Computing' collection",
+      "Open Library and filter to Resource, Computing and research",
+      "Verify the object appears and search matches its body content",
+      "Refresh the page"
+    ],
+    "expected": "Quantum Computing remains present after refresh with its Resource type, body content, tags, source URL and collection; Library filters and search retrieve it."
+  },
+  {
+    "name": "Connect two ideas and inspect the relationship",
+    "viewport": "desktop",
+    "covers": [
+      "connection mode",
+      "graph relationship creation",
+      "connected idea inspection"
+    ],
+    "description": "Verifies the connection workflow creates a visible relationship between two existing ideas.",
+    "steps": [
+      "Select Computer Science",
+      "Set Relationship meaning to Supports",
+      "Choose Connect to another idea",
+      "Select Programming on the map",
+      "Inspect the connected ideas list"
+    ],
+    "expected": "Programming appears in the connected ideas list for Computer Science with the Supports relationship label."
+  },
+  {
+    "name": "Reject an empty idea title on mobile",
+    "viewport": "mobile",
+    "covers": [
+      "mobile create workflow",
+      "mobile touch target sizing",
+      "keyboard focus visibility",
+      "reduced motion support",
+      "required title validation",
+      "invalid-write guardrail"
+    ],
+    "description": "Verifies an idea cannot be created without a title on a mobile viewport.",
+    "steps": [
+      "Open the Create idea form using the mobile Create action",
+      "Navigate the form with keyboard focus and verify visible focus treatment",
+      "Verify the mobile form controls and navigation targets are comfortably tappable",
+      "Leave the Idea name field empty",
+      "Submit the form"
+    ],
+    "expected": "The mobile form remains scrollable above the safe-area navigation, focus indicators remain visible, touch targets meet the mobile sizing rules, and the required title field blocks submission."
+  },
+  {
+    "name": "Restore a deleted idea with its original connections",
+    "viewport": "desktop",
+    "covers": [
+      "idea deletion",
+      "dependent connection cleanup",
+      "deleted object relationship snapshot",
+      "restore deleted idea",
+      "restore original graph connections"
+    ],
+    "description": "Verifies deletion captures affected relationships and restoring the deleted idea recreates its original connections.",
+    "setup": [
+      "Use the existing Computer Science and Programming ideas, which are connected in the starter workspace."
+    ],
+    "steps": [
+      "Create an idea named 'Temporary concept'",
+      "Connect Temporary concept to Computer Science",
+      "Delete Temporary concept and confirm",
+      "Open Change history",
+      "Restore the deleted Temporary concept entry",
+      "Inspect its connected ideas"
+    ],
+    "expected": "Temporary concept returns to the universe and its original connection to Computer Science is restored."
+  },
+  {
+    "name": "Export and restore a local universe backup",
+    "viewport": "mobile",
+    "covers": [
+      "JSON backup export",
+      "JSON backup import",
+      "workspace restoration"
+    ],
+    "description": "Verifies a valid backup can be exported and restored through the mobile interface.",
+    "steps": [
+      "Open Backup export",
+      "Choose Import backup",
+      "Select a previously exported mindverse-backup.json file"
+    ],
+    "expected": "The restored ideas and connections reappear in the universe."
+  },
+  {
+    "name": "Reject malformed backup data",
+    "viewport": "mobile",
+    "covers": [
+      "backup schema validation",
+      "invalid import rejection",
+      "existing workspace preservation",
+      "complete history snapshot validation"
+    ],
+    "description": "Verifies malformed workspace and incomplete history snapshots are rejected without replacing current data.",
+    "steps": [
+      "Open Import backup",
+      "Select a JSON file containing an idea with an invalid field or a history snapshot missing required idea fields"
+    ],
+    "expected": "An error notice appears and the existing workspace remains unchanged."
+  },
+  {
+    "name": "Graph zoom and keyboard node selection",
+    "viewport": "desktop",
+    "covers": [
+      "functional graph zoom",
+      "interactive WebGL 3D universe",
+      "3D orbit controls and object selection",
+      "global search keyboard shortcut",
+      "keyboard node activation",
+      "accessible graph navigation"
+    ],
+    "description": "Verifies zoom changes the graph viewport and Enter or Space activates a focused node.",
+    "steps": [
+      "Press Control+K and verify the search field receives focus",
+      "Increase graph zoom",
+      "Observe node positions and graph scale change",
+      "Switch to 3D and verify the spatial scene renders",
+      "Orbit the 3D scene and select a node sphere",
+      "Switch back to 2D",
+      "Focus a graph node with the keyboard",
+      "Press Enter"
+    ],
+    "expected": "The search field receives focus, the 2D graph zooms, the 3D WebGL scene renders with connected spatial nodes and orbit controls, and a selected 3D node opens its inspector."
+  }
+]

@@ -1,2 +1,17 @@
-Read src/main.tsx.
-Target: {"app_id":"mindverse-gd2qlk","environment":"production","production_app_id":"mindverse-gd2qlk","production_url":"https://mindverse-gd2qlk.v2.appdeploy.ai/"}
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import './index.css';
+import './styles/tokens.css';
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+  });
+}

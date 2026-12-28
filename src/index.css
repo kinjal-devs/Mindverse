@@ -1,2 +1,200 @@
-Read src/index.css (more content available at offset 200).
-Target: {"app_id":"mindverse-gd2qlk","environment":"production","production_app_id":"mindverse-gd2qlk","production_url":"https://mindverse-gd2qlk.v2.appdeploy.ai/"}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #f1f1fb;
+  background: #090b16;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --bg: #090b16;
+  --panel: #111425;
+  --panel-2: #151a2d;
+  --line: rgba(176, 181, 220, 0.12);
+  --muted: #858ba8;
+  --text: #f1f1fb;
+  --purple: #a797ff;
+  --blue: #76baff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #a797ff;
+  outline-offset: 3px;
+}
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 54% -20%,
+      rgba(94, 77, 173, 0.17),
+      transparent 46%
+    ),
+    var(--bg);
+}
+.topbar {
+  height: 68px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(9, 11, 22, 0.86);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(18px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+  font:
+    700 20px 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.8px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid rgba(167, 151, 255, 0.35);
+  border-radius: 11px;
+  color: #b4a7ff;
+  background: rgba(151, 130, 255, 0.12);
+}
+.brand-dot {
+  color: #9c8cff;
+}
+.topbar-center {
+  color: #858ba8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.status-dot,
+.live-dot {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #6dd7b5;
+  box-shadow: 0 0 10px rgba(109, 215, 181, 0.7);
+}
+.topbar-divider {
+  color: #444a66;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.icon-button {
+  border: 1px solid var(--line);
+  color: #aeb3cf;
+  background: #13172a;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+}
+.icon-button:hover,
+.secondary-button:hover,
+.tool-button:hover {
+  border-color: rgba(167, 151, 255, 0.5);
+  color: #fff;
+}
+.share-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(109, 215, 181, 0.2);
+  background: rgba(109, 215, 181, 0.07);
+  color: #8fe1c6;
+  font-size: 11px;
+  font-weight: 700;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(167, 151, 255, 0.4);
+  background: linear-gradient(145deg, #6254a8, #252a4a);
+  color: white;
+  font-weight: 700;
+}
+.workspace-layout {
+  display: grid;
+  grid-template-columns: 225px minmax(0, 1fr);
+  min-height: calc(100vh - 68px);
+}
+.left-rail {
+  padding: 26px 15px 18px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 68px);
+}
+.rail-label {
+  color: #737b9a;
+  font-size: 9px;
+  letter-spacing: 1.55px;
+  font-weight: 700;
+}
+.left-rail > .rail-label {
+  padding: 0 12px 12px;
+}
+.rail-link {
+  border: 0;
+  background: transparent;
+  color: #a3a9c3;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 12px;
+  margin: 2px 0;
+}
+.rail-link:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: white;
+}
+.rail-link.active {
+  color: #c6bbff;
+  background: linear-gradient(
+    90deg,
