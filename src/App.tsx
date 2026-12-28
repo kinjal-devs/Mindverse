@@ -47,7 +47,7 @@ const starterWorkspace: Workspace = {
       id: 'cs',
       title: 'Computer Science',
       description: 'The foundations of computing and problem solving.',
-      color: '#9b8cff',
+      color: '#aeb4b8',
       x: 50,
       y: 44,
       createdAt: Date.now(),
@@ -56,7 +56,7 @@ const starterWorkspace: Workspace = {
       id: 'programming',
       title: 'Programming',
       description: 'Languages, logic, algorithms and building software.',
-      color: '#69b9ff',
+      color: '#92999e',
       x: 29,
       y: 25,
       createdAt: Date.now(),
@@ -65,7 +65,7 @@ const starterWorkspace: Workspace = {
       id: 'design',
       title: 'Design',
       description: 'Interfaces, systems and visual communication.',
-      color: '#f4b66d',
+      color: '#c1b8a8',
       x: 75,
       y: 26,
       createdAt: Date.now(),
@@ -74,7 +74,7 @@ const starterWorkspace: Workspace = {
       id: 'javascript',
       title: 'JavaScript',
       description: 'A language for interactive experiences on the web.',
-      color: '#e7d46d',
+      color: '#b8b8a5',
       x: 20,
       y: 68,
       createdAt: Date.now(),
@@ -83,7 +83,7 @@ const starterWorkspace: Workspace = {
       id: 'databases',
       title: 'Databases',
       description: 'How applications store, organize and retrieve information.',
-      color: '#70d6bd',
+      color: '#9eaaa4',
       x: 76,
       y: 68,
       createdAt: Date.now(),
@@ -99,12 +99,12 @@ const starterWorkspace: Workspace = {
 };
 
 const colors = [
-  '#9b8cff',
-  '#69b9ff',
-  '#f4b66d',
-  '#70d6bd',
-  '#f28eae',
-  '#e7d46d',
+  '#aeb4b8',
+  '#92999e',
+  '#c1b8a8',
+  '#9eaaa4',
+  '#b3a1a6',
+  '#b8b8a5',
 ];
 
 function makeId() {
